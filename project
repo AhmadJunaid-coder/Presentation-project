@@ -1,0 +1,162 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+// Structure for account details
+struct Account {
+    int accountNumber;
+    char name[50];
+    float balance;
+};
+
+// Function prototypes
+void createAccount(struct Account accounts[], int *count);
+void deposit(struct Account accounts[], int count);
+void withdraw(struct Account accounts[], int count);
+void displayAccount(struct Account accounts[], int count);
+void displayAllAccounts(struct Account accounts[], int count);
+
+int main() {
+    struct Account accounts[100];
+    int count = 0;
+    int choice;
+
+    do {
+        printf("\n=== BANK ACCOUNT MANAGEMENT SYSTEM ===\n");
+        printf("1. Create New Account\n");
+        printf("2. Deposit Money\n");
+        printf("3. Withdraw Money\n");
+        printf("4. Check Account Details\n");
+        printf("5. Display All Accounts\n");
+        printf("6. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice) {
+            case 1:
+                createAccount(accounts, &count);
+                break;
+            case 2:
+                deposit(accounts, count);
+                break;
+            case 3:
+                withdraw(accounts, count);
+                break;
+            case 4:
+                displayAccount(accounts, count);
+                break;
+            case 5:
+                displayAllAccounts(accounts, count);
+                break;
+            case 6:
+                printf("Thank you for using the system!\n");
+                break;
+            default:
+                printf("Invalid choice! Please try again.\n");
+        }
+    } while(choice != 6);
+
+    return 0;
+}
+
+void createAccount(struct Account accounts[], int *count) {
+    struct Account newAcc;
+    printf("\nEnter Account Number: ");
+    scanf("%d", &newAcc.accountNumber);
+    printf("Enter Account Holder Name: ");
+    scanf(" %[^\n]", newAcc.name);
+    printf("Enter Initial Balance: ");
+    scanf("%f", &newAcc.balance);
+
+    accounts[*count] = newAcc;
+    (*count)++;
+
+    printf("Account created successfully!\n");
+}
+
+void deposit(struct Account accounts[], int count) {
+    int accNo;
+    float amount;
+    int found = 0;
+
+    printf("\nEnter Account Number: ");
+    scanf("%d", &accNo);
+
+    for(int i = 0; i < count; i++) {
+        if(accounts[i].accountNumber == accNo) {
+            printf("Enter amount to deposit: ");
+            scanf("%f", &amount);
+            accounts[i].balance += amount;
+            printf("Amount deposited successfully! New balance: %.2f\n", accounts[i].balance);
+            found = 1;
+            break;
+        }
+    }
+
+    if(!found)
+        printf("Account not found!\n");
+}
+
+void withdraw(struct Account accounts[], int count) {
+    int accNo;
+    float amount;
+    int found = 0;
+
+    printf("\nEnter Account Number: ");
+    scanf("%d", &accNo);
+
+    for(int i = 0; i < count; i++) {
+        if(accounts[i].accountNumber == accNo) {
+            printf("Enter amount to withdraw: ");
+            scanf("%f", &amount);
+            if(amount <= accounts[i].balance) {
+                accounts[i].balance -= amount;
+                printf("Withdrawal successful! New balance: %.2f\n", accounts[i].balance);
+            } else {
+                printf("Insufficient balance!\n");
+            }
+            found = 1;
+            break;
+        }
+    }
+
+    if(!found)
+        printf("Account not found!\n");
+}
+
+void displayAccount(struct Account accounts[], int count) {
+    int accNo;
+    int found = 0;
+
+    printf("\nEnter Account Number: ");
+    scanf("%d", &accNo);
+
+    for(int i = 0; i < count; i++) {
+        if(accounts[i].accountNumber == accNo) {
+            printf("\n--- Account Details ---\n");
+            printf("Account Number: %d\n", accounts[i].accountNumber);
+            printf("Name: %s\n", accounts[i].name);
+            printf("Balance: %.2f\n", accounts[i].balance);
+            found = 1;
+            break;
+        }
+    }
+
+    if(!found)
+        printf("Account not found!\n");
+}
+
+void displayAllAccounts(struct Account accounts[], int count) {
+    if(count == 0) {
+        printf("\nNo accounts found!\n");
+        return;
+    }
+
+    printf("\n--- All Accounts ---\n");
+    for(int i = 0; i < count; i++) {
+        printf("Account Number: %d\n", accounts[i].accountNumber);
+        printf("Name: %s\n", accounts[i].name);
+        printf("Balance: %.2f\n", accounts[i].balance);
+        printf("-------------------------\n");
+    }
+}
